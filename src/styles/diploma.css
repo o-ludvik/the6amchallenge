@@ -1,0 +1,111 @@
+.diploma {
+  position: relative;
+  background: #fffdf6;
+  color: #111;
+  font-family: 'EB Garamond', Georgia, serif;
+}
+.diploma__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.diploma__content {
+  position: absolute;
+  inset: 22mm 30mm 17mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.diploma p {
+  margin: 0;
+}
+.diploma__kicker {
+  color: var(--xp-blue-dark);
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.diploma__title {
+  margin: 1mm 0 2mm;
+  color: var(--xp-blue-dark);
+  font:
+    54pt/1 'UnifrakturMaguntia',
+    'Old English Text MT',
+    serif;
+}
+.diploma__certify,
+.diploma__date {
+  font-size: 14pt;
+  font-style: italic;
+}
+.diploma__name {
+  position: relative;
+  width: 100%;
+  margin-top: 1mm;
+  padding-bottom: 1.5mm;
+}
+.diploma__name::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 0.4mm;
+  background: var(--gold-2);
+}
+.diploma__name-text {
+  display: inline-block;
+  white-space: nowrap;
+  font:
+    44pt/1.25 'Pinyon Script',
+    cursive;
+}
+.diploma__body {
+  margin: 3mm 0 1mm !important;
+  font-size: 14pt;
+  line-height: 1.3;
+}
+.diploma__body span {
+  display: block;
+}
+.diploma__achievement {
+  margin: 1mm 0 2mm !important;
+  color: var(--xp-blue-dark);
+  font-size: 24pt;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+.diploma__bottom {
+  display: grid;
+  grid-template-columns: 1fr 40mm 1fr;
+  align-items: end;
+  gap: 12mm;
+  width: 100%;
+  margin-top: auto;
+}
+.seal {
+  width: 40mm;
+  height: auto;
+}
+.diploma__sign {
+  justify-self: center;
+  width: 68mm;
+  margin-bottom: 12mm;
+}
+.diploma__sign-name {
+  padding-bottom: 1mm;
+  border-bottom: 0.3mm solid #333;
+  font:
+    22pt/1.2 'Pinyon Script',
+    cursive;
+}
+.diploma__sign-role {
+  margin-top: 1.5mm;
+  font-size: 10pt;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}

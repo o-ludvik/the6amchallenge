@@ -1,0 +1,22 @@
+:root {
+  --xp-face: #ece9d8;
+  --xp-blue-dark: #0a246a;
+  --xp-title-1: #0058ee;
+  --xp-title-2: #3a93ff;
+  --xp-title-3: #0043cf;
+  --xp-select: #316ac5;
+  --xp-border: #aca899;
+  --xp-green-1: #3c9c2c;
+  --xp-green-2: #5fbf3f;
+  --xp-balloon: #ffffe1;
+  --gold-1: #f6d365;
+  --gold-2: #c9a227;
+  --gold-3: #8a6a12;
+  --ink: #111111;
+  --text: #000000;
+  --xp-orange: #f8b636;
+  --font-ui: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  --font-title: 'Trebuchet MS', Tahoma, sans-serif;
+  --font-hero: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+  --luna-line: linear-gradient(90deg, var(--xp-title-1), var(--xp-title-2), var(--xp-title-3));
+}

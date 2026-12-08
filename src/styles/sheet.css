@@ -1,0 +1,110 @@
+/* Real-size paper; the preview scales it, print uses it as is. */
+.paper {
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.paper--portrait {
+  width: 210mm;
+  height: 297mm;
+}
+.paper--landscape {
+  width: 297mm;
+  height: 210mm;
+}
+
+/* Schedule sheet: A4 portrait, black & white. Heights must add up (see scheduleSheet.ts). */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 12mm 14mm;
+  font-family: var(--font-ui);
+}
+.sheet__header {
+  flex: none;
+  height: 46mm;
+  overflow: hidden;
+}
+.sheet__title {
+  padding-bottom: 1mm;
+  border-bottom: 4.5pt double #000;
+  font: italic 800 28pt/1.05 var(--font-hero);
+  letter-spacing: -0.02em;
+}
+.sheet__month {
+  margin-top: 4mm;
+  font: 700 18pt/1.1 var(--font-hero);
+}
+.sheet__name {
+  display: flex;
+  align-items: flex-end;
+  gap: 3mm;
+  margin-top: 8mm;
+  font-size: 12pt;
+}
+.sheet__line {
+  width: 90mm;
+  border-bottom: 0.75pt solid #000;
+}
+.sheet__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11pt;
+  line-height: 1;
+}
+.sheet__table th {
+  height: 9mm;
+  padding: 0 3mm;
+  border-top: 0.5pt solid #999;
+  border-bottom: 1.5pt solid #000;
+  box-shadow:
+    inset 0 0.75pt 0 #fff,
+    inset 0 -0.75pt 0 #ccc;
+  background: #f7f7f7;
+  text-align: left;
+  font-weight: bold;
+}
+.sheet__table th:first-child {
+  width: 68%;
+}
+.sheet__table td {
+  height: var(--row-h, 12mm);
+  padding: 0 3mm;
+  border-bottom: 0.5pt solid #999;
+}
+.sheet__table .sheet__check {
+  text-align: center;
+}
+.sheet__table tr.is-weekend td {
+  background: #eee;
+}
+.sheet__box {
+  display: inline-block;
+  width: 5mm;
+  height: 5mm;
+  border: 1pt solid #000;
+  background: #fff;
+  vertical-align: middle;
+}
+.sheet__footer {
+  flex: none;
+  height: 24mm;
+  margin-top: auto;
+  padding-top: 3mm;
+  border-top: 0.75pt solid #000;
+}
+.sheet__quote {
+  margin: 0 0 3mm;
+  text-align: center;
+  font-size: 11pt;
+  font-style: italic;
+}
+.sheet__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8pt;
+}

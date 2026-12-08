@@ -1,0 +1,2 @@
+/** Trim and collapse inner whitespace. */
+export const normalizeName = (value: string): string => value.trim().replace(/\s+/g, ' ');

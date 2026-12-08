@@ -1,0 +1,24 @@
+#print-root {
+  display: none;
+}
+
+@media print {
+  html.is-printing,
+  html.is-printing body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  html.is-printing #app,
+  html.is-printing dialog,
+  html.is-printing .menu {
+    display: none !important;
+  }
+  html.is-printing #print-root {
+    display: block;
+  }
+  #print-root > .paper {
+    break-inside: avoid;
+    page-break-after: avoid;
+  }
+}
