@@ -71,3 +71,11 @@ export const giftIcon = (size = 16): string => `
   <path d="M8 4.5 C6 1 3 1.5 3.5 3.3 C4 4.6 6.5 4.5 8 4.5 C9.5 4.5 12 4.6 12.5 3.3 C13 1.5 10 1 8 4.5 Z" fill="#f6d365" stroke="#8a6a12" stroke-width=".7"/>
   <rect x="2.5" y="7.5" width="4" height="1" fill="#fff" opacity=".35"/>
 </svg>`;
+
+export const iceIcon = (size = 16): string => `
+<svg class="icon" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <path d="M3 4.5 L8 2 L13 4.5 V11 L8 14 L3 11 Z" fill="#bfe9ff" stroke="#1d5fd0"/>
+  <path d="M3 4.5 L8 7 L13 4.5 M8 7 V14" fill="none" stroke="#1d5fd0" stroke-width=".8"/>
+  <path d="M4 5.6 L7.2 7.2 V12" fill="none" stroke="#fff" stroke-width=".9" opacity=".9"/>
+  <path d="M8 9.2 C7 10.2 7.2 11.6 8 12 C8.8 11.6 9.1 10.4 8 9.2 Z" fill="#ff7a00"/>
+</svg>`;

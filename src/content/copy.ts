@@ -114,6 +114,23 @@ export const copy = {
       'Řádky by byly moc nízké — zkrať názvy svislých sloupců nebo přepni na výšku.',
   },
 
+  freeze: {
+    title: 'Zmrazení série',
+    overlay: 'SÉRIE OBNOVENA!',
+    sub: 'Jeden zaspaný den tě nezastaví. Zítra v šest!',
+    again: 'Ještě jednou',
+    sceneAria: (name: string) => `Animace: ${name}. Série obnovena!`,
+    crow: 'KIKIRIKÍ!',
+    charging: 'Obnovuji sérii…',
+    names: {
+      ice: 'Ledová kostka',
+      rooster: 'Kohout',
+      clock: 'Budík',
+      sunrise: 'Východ slunce',
+      charging: 'Nabíjení',
+    },
+  },
+
   footer: {
     line1: (year: number) => `The 6am Challenge · © ${year}`,
     line2: 'Žádné cookies. Žádné sledování. Nic se neukládá. Jen ty a tvůj budík.',

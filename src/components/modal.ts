@@ -14,7 +14,7 @@ export interface ModalOptions {
   icon?: string;
   body: Node;
   buttons: ModalButton[];
-  size?: 'small' | 'medium' | 'document';
+  size?: 'small' | 'medium' | 'document' | 'freeze';
   /** Element to focus after opening; defaults to the primary button. */
   initialFocus?: HTMLElement;
   onClose?: () => void;

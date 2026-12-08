@@ -1,4 +1,4 @@
-export type SoundName = 'tick' | 'pop' | 'chime' | 'ding' | 'fanfare' | 'bonk' | 'gift';
+export type SoundName = 'tick' | 'pop' | 'chime' | 'ding' | 'fanfare' | 'bonk' | 'gift' | 'restore';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -79,6 +79,28 @@ const SOUNDS: Record<SoundName, (c: AudioContext) => void> = {
     tone(c, 'triangle', 1046.5, 0.27, 0.4);
   },
   bonk: (c) => tone(c, 'sine', 220, 0, 0.12),
+  // Whoosh (filtered noise sweep) then a low thump at +0.35 s: call it 350 ms before a climax.
+  restore: (c) => {
+    const t = c.currentTime;
+    const noise = c.createBuffer(1, Math.floor(c.sampleRate * 0.4), c.sampleRate);
+    const data = noise.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource();
+    src.buffer = noise;
+    const filter = c.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 1.2;
+    filter.frequency.setValueAtTime(300, t);
+    filter.frequency.exponentialRampToValueAtTime(3200, t + 0.35);
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.9, t + 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    src.connect(filter).connect(gain).connect(master!);
+    src.start(t);
+    src.stop(t + 0.42);
+    tone(c, 'sine', 95, 0.35, 0.3, { glideTo: 40, peak: 1 });
+  },
   gift: (c) => {
     const out = reverb(c);
     [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) =>
