@@ -1,4 +1,4 @@
-export const SITE_DOMAIN = '6amchallenge.example';
+export const SITE_DOMAIN = '6am.oliverova-informatika.cz';
 export const CONTACT_EMAIL = 'hello@6amchallenge.example';
 
 export const PRICE_CUSTOM_SCHEDULE_EUR = 1;
