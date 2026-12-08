@@ -28,7 +28,7 @@ export function createFooter(now: Date): HTMLElement {
       `${copy.footer.contact} `,
       h('a', { href: `mailto:${CONTACT_EMAIL}` }, CONTACT_EMAIL),
       ' · ',
-      h('span', { class: 'footer__legal' }, copy.footer.legal),
+      h('a', { class: 'footer__legal', href: '/informace/' }, copy.footer.legal),
       ' · ',
       toggle,
     ),

@@ -51,7 +51,8 @@
 }
 
 /* Window (dialog) */
-dialog.window {
+dialog.window,
+.window--page {
   padding: 0 3px 3px;
   border: 0;
   border-radius: 8px 8px 0 0;
@@ -617,4 +618,61 @@ select:focus-visible {
     flex: none;
     overflow: visible;
   }
+}
+
+/* Info page: one XP window on the XP face colour, no banner */
+body.page-info {
+  background: var(--xp-face);
+}
+.info {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.info__back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  line-height: 23px;
+  text-decoration: none;
+}
+.window--page {
+  display: block;
+  max-width: none;
+}
+.window--page h1.title-bar__text {
+  margin: 0;
+  font: inherit;
+}
+.info__body {
+  padding: 12px 20px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.info__body h2 {
+  margin: 16px 0 6px;
+  color: var(--xp-blue-dark);
+  font: bold 15px var(--font-title);
+}
+.info__body h2:first-child {
+  margin-top: 4px;
+}
+.info__body p,
+.info__body ul {
+  margin: 0 0 8px;
+}
+.info__body ul {
+  padding-left: 20px;
+}
+.info__body li {
+  margin-bottom: 4px;
+}
+.info__body a {
+  color: #0b5fcc;
+}
+.info__updated {
+  margin-top: 16px !important;
+  color: #555;
+  font-size: 12px;
 }
