@@ -1,6 +1,6 @@
 export const SITE_DOMAIN = '6am.oliverova-informatika.cz';
 export const CONTACT_EMAIL = 'oliverkov@email.cz';
-export const OPERATOR_NAME = 'DOPLNIT JMÉNO';
+export const OPERATOR_NAME = 'Oliver Ludvík';
 export const LEGAL_UPDATED = '8. prosince 2026';
 
 export const GIFT = {

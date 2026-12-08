@@ -51,6 +51,6 @@ Accounts, online streak tracking, notifications, alarms, social sharing, analyti
 
 ## 5. Open values the owner must fill in
 
-- `OPERATOR_NAME` in `src/content/config.ts` (currently `DOPLNIT JMÉNO`, shown on `/informace/`).
+- `OPERATOR_NAME` in `src/content/config.ts` (shown on `/informace/`).
 - `LEGAL_UPDATED`: update it whenever the info page text changes.
 - `SITE_DOMAIN`, `CONTACT_EMAIL` and `GIFT` (IBAN, amount, message) are set in the same file. A unit test checks that the IBAN is valid.
