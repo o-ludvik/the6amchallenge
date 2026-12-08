@@ -3,27 +3,37 @@ import { warningIcon } from './icons';
 
 let dismissCurrent: (() => void) | null = null;
 
-/** XP validation balloon under a field. The field's parent must be position: relative. */
-export function showBalloon(field: HTMLInputElement, title: string, message: string): void {
+/**
+ * XP balloon under an element. The element's parent must be position: relative.
+ * Warnings (default) mark an input invalid and focus it; info balloons just appear.
+ */
+export function showBalloon(
+  anchor: HTMLElement,
+  title: string,
+  message = '',
+  { warning = true, timeoutMs = 6000 } = {},
+): void {
   dismissCurrent?.();
   const balloon = h(
     'div',
-    { class: 'balloon', role: 'alert' },
-    h('div', { class: 'balloon__title' }, svg(warningIcon), h('span', {}, title)),
-    h('div', {}, message),
+    { class: 'balloon', role: warning ? 'alert' : 'status' },
+    h('div', { class: 'balloon__title' }, warning ? svg(warningIcon) : null, h('span', {}, title)),
+    message ? h('div', {}, message) : null,
   );
-  field.parentElement!.append(balloon);
-  field.setAttribute('aria-invalid', 'true');
-  field.focus();
+  anchor.parentElement!.append(balloon);
+  if (warning) {
+    anchor.setAttribute('aria-invalid', 'true');
+    anchor.focus();
+  }
 
   const dismiss = () => {
     balloon.remove();
-    field.removeAttribute('aria-invalid');
-    field.removeEventListener('input', dismiss);
+    if (warning) anchor.removeAttribute('aria-invalid');
+    anchor.removeEventListener('input', dismiss);
     clearTimeout(timer);
     if (dismissCurrent === dismiss) dismissCurrent = null;
   };
-  const timer = setTimeout(dismiss, 6000);
-  field.addEventListener('input', dismiss);
+  const timer = setTimeout(dismiss, timeoutMs);
+  anchor.addEventListener('input', dismiss);
   dismissCurrent = dismiss;
 }

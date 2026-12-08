@@ -6,7 +6,7 @@ export interface ModalButton {
   primary?: boolean;
   /** Submit a form by id (native implicit submission with Enter). */
   form?: string;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent) => void;
 }
 
 export interface ModalOptions {
@@ -14,7 +14,7 @@ export interface ModalOptions {
   icon?: string;
   body: Node;
   buttons: ModalButton[];
-  size?: 'small' | 'document';
+  size?: 'small' | 'medium' | 'document';
   /** Element to focus after opening; defaults to the primary button. */
   initialFocus?: HTMLElement;
   onClose?: () => void;
@@ -45,7 +45,7 @@ export function openModal(opts: ModalOptions): ModalHandle {
         type: b.form ? 'submit' : 'button',
         form: b.form,
         class: b.primary ? 'btn btn--default' : 'btn',
-        onclick: b.onClick ? () => b.onClick!() : undefined,
+        onclick: b.onClick ? (e: Event) => b.onClick!(e as MouseEvent) : undefined,
       },
       b.label,
     ),
@@ -97,6 +97,7 @@ export function openModal(opts: ModalOptions): ModalHandle {
   document.body.append(dialog);
   document.documentElement.classList.add('has-modal');
   dialog.showModal();
+  document.dispatchEvent(new Event('modal-open'));
   const primary = buttons[opts.buttons.findIndex((b) => b.primary)];
   (opts.initialFocus ?? primary ?? closeBtn).focus();
 

@@ -1,7 +1,8 @@
-export type SoundName = 'tick' | 'pop' | 'chime' | 'ding' | 'fanfare' | 'bonk';
+export type SoundName = 'tick' | 'pop' | 'chime' | 'ding' | 'fanfare' | 'bonk' | 'gift';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+let echo: AudioNode | null = null;
 let muted = false;
 
 export const setMuted = (value: boolean): void => {
@@ -28,7 +29,7 @@ function tone(
   freq: number,
   at: number,
   dur: number,
-  opts: { glideTo?: number; peak?: number } = {},
+  opts: { glideTo?: number; peak?: number; out?: AudioNode } = {},
 ): void {
   const start = c.currentTime + at;
   const osc = c.createOscillator();
@@ -39,9 +40,27 @@ function tone(
   gain.gain.setValueAtTime(0.0001, start);
   gain.gain.exponentialRampToValueAtTime(opts.peak ?? 1, start + 0.005);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-  osc.connect(gain).connect(master!);
+  osc.connect(gain).connect(opts.out ?? master!);
   osc.start(start);
   osc.stop(start + dur + 0.02);
+}
+
+/** A short feedback delay: dry + echoes into master. Built once. */
+function reverb(c: AudioContext): AudioNode {
+  if (!echo) {
+    const input = c.createGain();
+    const delay = c.createDelay();
+    const feedback = c.createGain();
+    const wet = c.createGain();
+    delay.delayTime.value = 0.11;
+    feedback.gain.value = 0.35;
+    wet.gain.value = 0.5;
+    input.connect(master!);
+    input.connect(delay).connect(feedback).connect(delay);
+    delay.connect(wet).connect(master!);
+    echo = input;
+  }
+  return echo;
 }
 
 const SOUNDS: Record<SoundName, (c: AudioContext) => void> = {
@@ -60,6 +79,14 @@ const SOUNDS: Record<SoundName, (c: AudioContext) => void> = {
     tone(c, 'triangle', 1046.5, 0.27, 0.4);
   },
   bonk: (c) => tone(c, 'sine', 220, 0, 0.12),
+  gift: (c) => {
+    const out = reverb(c);
+    [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) =>
+      tone(c, 'triangle', f, i * 0.07, 0.12, { out }),
+    );
+    tone(c, 'triangle', 1567.98, 0.28, 0.4, { out, peak: 0.8 });
+    tone(c, 'triangle', 1975.53, 0.28, 0.4, { out, peak: 0.6 });
+  },
 };
 
 /** Fails silently: sound is a garnish. */

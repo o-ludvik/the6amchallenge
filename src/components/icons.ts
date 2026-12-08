@@ -62,3 +62,12 @@ export const speakerIcon = (on: boolean): string => `
       : '<path d="M11 5.5 L15 10.5 M15 5.5 L11 10.5" stroke="#c0291b" stroke-width="1.6" stroke-linecap="round"/>'
   }
 </svg>`;
+
+export const giftIcon = (size = 16): string => `
+<svg class="icon" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <rect x="1.5" y="6.5" width="13" height="8" rx="1" fill="#d23a2a" stroke="#7a1a10"/>
+  <rect x="1" y="4.5" width="14" height="3" rx="1" fill="#f0584a" stroke="#7a1a10"/>
+  <rect x="7" y="4.5" width="2" height="10" fill="#f6d365" stroke="#8a6a12" stroke-width=".6"/>
+  <path d="M8 4.5 C6 1 3 1.5 3.5 3.3 C4 4.6 6.5 4.5 8 4.5 C9.5 4.5 12 4.6 12.5 3.3 C13 1.5 10 1 8 4.5 Z" fill="#f6d365" stroke="#8a6a12" stroke-width=".7"/>
+  <rect x="2.5" y="7.5" width="4" height="1" fill="#fff" opacity=".35"/>
+</svg>`;

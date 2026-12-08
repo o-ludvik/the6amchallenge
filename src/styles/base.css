@@ -98,6 +98,13 @@ body {
   justify-content: flex-start;
   margin-top: 32px;
 }
+.actions--gift {
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+.action.action--gift {
+  align-items: flex-start;
+}
 .action {
   display: flex;
   flex-direction: column;
@@ -237,8 +244,12 @@ body {
 
 @media (max-width: 639px) {
   .actions,
-  .actions--diploma {
+  .actions--diploma,
+  .actions--gift {
     flex-direction: column;
+    align-items: center;
+  }
+  .action.action--gift {
     align-items: center;
   }
   .action,
@@ -252,4 +263,30 @@ body {
     padding: 0 16px;
     font-size: 16px;
   }
+}
+
+/* Fireworks overlay (top-layer popover, so it sits above dialogs) */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-sparkle {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background: var(--xp-balloon);
+  font-size: 20px;
+  pointer-events: none;
+  transform: translate(-50%, -130%);
 }

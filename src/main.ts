@@ -18,6 +18,7 @@ import { createMonthPicker } from './features/schedule/monthPicker';
 import { createDiplomaButton } from './features/diploma/diplomaForm';
 import * as customSchedule from './features/paid/customSchedule';
 import * as streakFreeze from './features/paid/streakFreeze';
+import { createGiftButton } from './features/gift/gift';
 
 const paidButton = (label: string, caption: string, open: () => void) =>
   h(
@@ -52,6 +53,7 @@ app.replaceChildren(
       paidButton(copy.freezeButton, copy.freezeCaption, streakFreeze.open),
     ),
     h('div', { class: 'actions actions--diploma' }, ...DIPLOMAS.map(createDiplomaButton)),
+    h('div', { class: 'actions actions--gift' }, createGiftButton()),
   ),
   createFooter(new Date()),
 );
