@@ -43,7 +43,7 @@ html.has-modal {
 
 body {
   margin: 0;
-  background: var(--xp-face);
+  background: var(--classic-face);
   color: var(--text);
   font: 15px/1.45 var(--font-ui);
 }
@@ -70,7 +70,8 @@ body {
 
 .separator {
   height: 3px;
-  background: var(--luna-line);
+  background: var(--neon-line);
+  box-shadow: 0 0 8px var(--neon-pink);
 }
 
 .content {
@@ -105,7 +106,7 @@ body {
 .action__caption {
   margin: 6px 0 0;
   font-size: 12px;
-  color: #555;
+  color: #222;
   text-align: center;
 }
 
@@ -214,11 +215,11 @@ body {
 /* Footer */
 .footer {
   border-top: 3px solid transparent;
-  border-image: var(--luna-line) 1;
+  border-image: var(--neon-line) 1;
   padding: 16px 20px 24px;
   text-align: center;
   font-size: 12px;
-  color: #555;
+  color: #222;
 }
 .footer p {
   margin: 4px 0;
@@ -241,7 +242,7 @@ body {
     align-items: center;
   }
   .action,
-  .btn--page,
+  .btn98--page,
   .showpiece {
     width: 100%;
     max-width: 360px;

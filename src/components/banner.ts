@@ -8,7 +8,7 @@ export function createBanner(): HTMLElement {
       'span',
       { class: cls, 'aria-hidden': 'true' },
       h('span', { class: 'hero__the' }, 'The'),
-      '6am Challenge',
+      h('span', { class: 'hero__main' }, '6am Challenge'),
     );
 
   return h(

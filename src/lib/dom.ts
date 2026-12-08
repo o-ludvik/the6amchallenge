@@ -24,3 +24,7 @@ export function svg(markup: string): SVGSVGElement {
   tpl.innerHTML = markup.trim();
   return tpl.content.firstElementChild as SVGSVGElement;
 }
+
+/** Classic access-key label: first letter underlined. Pair with accesskey on the button. */
+export const mnemonic = (label: string): HTMLSpanElement =>
+  h('span', {}, h('u', {}, label.charAt(0)), label.slice(1));

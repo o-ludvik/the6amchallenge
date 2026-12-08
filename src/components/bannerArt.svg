@@ -1,86 +1,69 @@
 <svg class="banner__art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="bn-sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0B2A6F"/>
-      <stop offset=".3" stop-color="#1F5FC4"/>
-      <stop offset=".6" stop-color="#6FB4EA"/>
-      <stop offset=".82" stop-color="#CDEBF7"/>
-      <stop offset="1" stop-color="#F3E6C8"/>
+    <linearGradient id="bn-sky" x1="0" y1="0" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0D0221"/>
+      <stop offset=".3" stop-color="#2B0A4F"/>
+      <stop offset=".55" stop-color="#7A0A5C"/>
+      <stop offset=".72" stop-color="#D4145A"/>
+      <stop offset=".84" stop-color="#FF2A4D"/>
+      <stop offset=".93" stop-color="#FF6A2B"/>
+      <stop offset="1" stop-color="#FFB347"/>
     </linearGradient>
-    <radialGradient id="bn-glow" cx="230" cy="700" r="650" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFF3C4" stop-opacity=".9"/>
-      <stop offset=".45" stop-color="#FFF3C4" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/>
+    <linearGradient id="bn-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF07A"/>
+      <stop offset=".45" stop-color="#FF9A3D"/>
+      <stop offset="1" stop-color="#FF1F5A"/>
+    </linearGradient>
+    <radialGradient id="bn-sunglow" cx="330" cy="640" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF2A6D" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#FF2A6D" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FF2A6D" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="bn-sun">
-      <stop offset="0" stop-color="#FFFDF0"/>
-      <stop offset=".6" stop-color="#FFE08A"/>
-      <stop offset="1" stop-color="#FFC24D"/>
-    </radialGradient>
-    <linearGradient id="bn-back" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4E9A45"/>
-      <stop offset="1" stop-color="#2E7A33"/>
+    <linearGradient id="bn-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A0640"/>
+      <stop offset="1" stop-color="#07000F"/>
     </linearGradient>
-    <linearGradient id="bn-front" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8FD34F"/>
-      <stop offset=".45" stop-color="#5BB236"/>
-      <stop offset="1" stop-color="#3A8F28"/>
+    <linearGradient id="bn-haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF2A6D" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FF2A6D" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#FF2A6D" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="bn-mist" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="bn-blur" x="-10%" y="-30%" width="120%" height="160%">
-      <feGaussianBlur stdDeviation="2"/>
+    <mask id="bn-stripes" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="800">
+      <rect width="1600" height="800" fill="#fff"/>
+      <rect x="0" y="548" width="1600" height="4" fill="#000"/><rect x="0" y="570" width="1600" height="6" fill="#000"/><rect x="0" y="590" width="1600" height="8" fill="#000"/><rect x="0" y="608" width="1600" height="10" fill="#000"/><rect x="0" y="624" width="1600" height="12" fill="#000"/>
+    </mask>
+    <clipPath id="bn-above"><rect width="1600" height="640"/></clipPath>
+    <clipPath id="bn-below"><rect y="640" width="1600" height="160"/></clipPath>
+    <filter id="bn-neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="bn-soft"><feGaussianBlur stdDeviation="3"/></filter>
-    <clipPath id="bn-front-clip">
-      <path d="M0 760 C250 720 450 565 700 560 C1000 555 1300 650 1600 740 V800 H0 Z"/>
-    </clipPath>
+    <filter id="bn-blur"><feGaussianBlur stdDeviation="3"/></filter>
   </defs>
 
-  <rect width="1600" height="800" fill="url(#bn-sky)"/>
-  <rect width="1600" height="800" fill="url(#bn-glow)"/>
+  <rect width="1600" height="640" fill="url(#bn-sky)"/>
+  <g fill="#fff" opacity=".75"><circle cx="90" cy="60" r="2.4"/><circle cx="180" cy="140" r="1.6"/><circle cx="260" cy="40" r="1.6"/><circle cx="420" cy="95" r="2.4"/><circle cx="520" cy="30" r="1.6"/><circle cx="610" cy="150" r="1.6"/><circle cx="700" cy="70" r="2.4"/><circle cx="860" cy="40" r="1.6"/><circle cx="940" cy="120" r="1.6"/><circle cx="1010" cy="60" r="2.4"/><circle cx="1120" cy="30" r="1.6"/><circle cx="1190" cy="110" r="1.6"/><circle cx="1290" cy="70" r="2.4"/><circle cx="1380" cy="20" r="1.6"/><circle cx="1450" cy="130" r="1.6"/><circle cx="1530" cy="60" r="2.4"/><circle cx="340" cy="190" r="1.6"/><circle cx="1060" cy="200" r="1.6"/><circle cx="1500" cy="220" r="2.4"/><circle cx="760" cy="230" r="1.6"/></g>
 
-  <g fill="#fff" filter="url(#bn-blur)">
-    <g opacity=".88">
-      <ellipse cx="1060" cy="190" rx="120" ry="42"/>
-      <ellipse cx="1000" cy="170" rx="70" ry="48"/>
-      <ellipse cx="1110" cy="155" rx="80" ry="58"/>
-      <ellipse cx="1180" cy="190" rx="70" ry="34"/>
-    </g>
-    <g opacity=".82">
-      <ellipse cx="1390" cy="320" rx="110" ry="32"/>
-      <ellipse cx="1350" cy="300" rx="60" ry="38"/>
-      <ellipse cx="1430" cy="292" rx="70" ry="44"/>
-    </g>
-    <g opacity=".85">
-      <ellipse cx="720" cy="120" rx="90" ry="28"/>
-      <ellipse cx="690" cy="104" rx="50" ry="32"/>
-      <ellipse cx="760" cy="98" rx="55" ry="36"/>
-    </g>
-    <g opacity=".8">
-      <ellipse cx="1220" cy="420" rx="85" ry="22"/>
-      <ellipse cx="1195" cy="406" rx="45" ry="26"/>
-      <ellipse cx="1250" cy="402" rx="50" ry="28"/>
-    </g>
+  <rect width="1600" height="640" fill="url(#bn-sunglow)"/>
+  <g clip-path="url(#bn-above)">
+    <circle cx="330" cy="640" r="210" fill="url(#bn-sun)" mask="url(#bn-stripes)"/>
   </g>
 
-  <circle cx="230" cy="690" r="95" fill="url(#bn-sun)"/>
-
-  <path d="M0 730 C300 700 500 610 800 600 S1300 590 1600 630 V800 H0 Z" fill="url(#bn-back)"/>
-  <path d="M0 730 C300 700 500 610 800 600 S1300 590 1600 630 V800 H0 Z" fill="#9CC7E8" opacity=".2"/>
-
-  <path d="M0 760 C250 720 450 565 700 560 C1000 555 1300 650 1600 740 V800 H0 Z" fill="url(#bn-front)"/>
-  <g clip-path="url(#bn-front-clip)">
-    <path d="M0 760 C250 720 450 565 700 560 C800 558 880 565 960 576" fill="none" stroke="#C8F08A" stroke-width="16" stroke-linecap="round" opacity=".6" filter="url(#bn-soft)"/>
+  <g fill="#FF5FA2" opacity=".35" filter="url(#bn-blur)">
+    <rect x="900" y="430" width="560" height="10" rx="5"/>
+    <rect x="1040" y="455" width="420" height="7" rx="3.5"/>
+    <rect x="60" y="300" width="380" height="8" rx="4"/>
   </g>
 
-  <rect y="640" width="1600" height="160" fill="url(#bn-mist)"/>
+  <path d="M520 640 C700 600 820 560 960 560 C1100 560 1180 600 1260 640 Z" fill="#3D0A55"/>
+  <path d="M520 640 C700 600 820 560 960 560 C1100 560 1180 600 1260 640" fill="none" stroke="#B537F2" stroke-width="2" filter="url(#bn-neon)" opacity=".8"/>
+  <path d="M1000 640 C1150 570 1300 500 1440 500 C1530 500 1580 530 1600 545 V640 Z" fill="#1E0333"/>
+  <path d="M1000 640 C1150 570 1300 500 1440 500 C1530 500 1580 530 1600 545" fill="none" stroke="#FF2A6D" stroke-width="2.5" filter="url(#bn-neon)"/>
 
-  <g fill="none" stroke="#0B2A6F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
-    <path d="M1300 110 q10 -10 20 0 q10 -10 20 0"/>
-    <path d="M1360 140 q8 -8 16 0 q8 -8 16 0"/>
-    <path d="M1255 150 q7 -7 14 0 q7 -7 14 0"/>
+  <rect y="640" width="1600" height="160" fill="url(#bn-floor)"/>
+  <g clip-path="url(#bn-below)" fill="none" stroke="#FF2A6D" stroke-width="2" filter="url(#bn-neon)" opacity=".9">
+    <path d="M800 640 L-1920 800"/><path d="M800 640 L-1750 800"/><path d="M800 640 L-1580 800"/><path d="M800 640 L-1410 800"/><path d="M800 640 L-1240 800"/><path d="M800 640 L-1070 800"/><path d="M800 640 L-900 800"/><path d="M800 640 L-730 800"/><path d="M800 640 L-560 800"/><path d="M800 640 L-390 800"/><path d="M800 640 L-220 800"/><path d="M800 640 L-50 800"/><path d="M800 640 L120 800"/><path d="M800 640 L290 800"/><path d="M800 640 L460 800"/><path d="M800 640 L630 800"/><path d="M800 640 L800 800"/><path d="M800 640 L970 800"/><path d="M800 640 L1140 800"/><path d="M800 640 L1310 800"/><path d="M800 640 L1480 800"/><path d="M800 640 L1650 800"/><path d="M800 640 L1820 800"/><path d="M800 640 L1990 800"/><path d="M800 640 L2160 800"/><path d="M800 640 L2330 800"/><path d="M800 640 L2500 800"/><path d="M800 640 L2670 800"/><path d="M800 640 L2840 800"/><path d="M800 640 L3010 800"/><path d="M800 640 L3180 800"/><path d="M800 640 L3350 800"/><path d="M800 640 L3520 800"/><path d="M0 642.0 H1600"/><path d="M0 647.9 H1600"/><path d="M0 657.8 H1600"/><path d="M0 671.6 H1600"/><path d="M0 689.4 H1600"/><path d="M0 711.1 H1600"/><path d="M0 736.8 H1600"/><path d="M0 766.4 H1600"/><path d="M0 800.0 H1600"/>
   </g>
+  <rect y="600" width="1600" height="80" fill="url(#bn-haze)"/>
+  <rect y="638.5" width="1600" height="3" fill="#FFD1E3" filter="url(#bn-neon)"/>
 </svg>

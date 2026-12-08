@@ -8,7 +8,7 @@ import './styles/sheet.css';
 import './styles/diploma.css';
 import './styles/print.css';
 
-import { h } from './lib/dom';
+import { h, mnemonic } from './lib/dom';
 import { playSound } from './lib/sound';
 import { copy } from './content/copy';
 import { DIPLOMAS } from './content/diplomas';
@@ -23,7 +23,16 @@ const paidButton = (label: string, caption: string, open: () => void) =>
   h(
     'div',
     { class: 'action' },
-    h('button', { type: 'button', class: 'btn btn--page', onclick: open }, label),
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'btn98 btn98--page',
+        accesskey: label.charAt(0).toLowerCase(),
+        onclick: open,
+      },
+      mnemonic(label),
+    ),
     h('p', { class: 'action__caption' }, caption),
   );
 

@@ -2,6 +2,13 @@
 
 Goal: anyone who used a PC in 2003 smiles within one second. The page itself is **not** wrapped in an XP window and has **no taskbar or Start menu**. Only the _elements_ (buttons, menus, modals, inputs, tooltips, cursors) are XP-styled. The banner provides the "Bliss" vibe without copying it.
 
+> **Owner override (2026-12-08), takes precedence over §2, §5, §6, §7.1 and §7.3 below:**
+> - **Banner:** outrun-style neon sunrise. Deep purple → magenta → neon red → orange sky, a striped sun on the horizon (bottom-left), dark rolling hills with neon rims, and a glowing pink perspective grid floor.
+> - **Hero title:** chrome gradient fill (sky-blue top, pink bottom) with a neon-pink glow and a dark outline. "The" is in white neon with a pink outline. This replaces the inverted-colour effect.
+> - **Page buttons and the month dropdown:** classic grey (pre-Luna) look: `#C0C0C0` face, 3D bevel, navy `#000080` highlight, underlined first-letter mnemonic (with `accesskey` and menu type-ahead), etched separators. The page background is classic silver.
+> - **Unchanged:** XP Luna modals and message boxes, the gold showpiece diploma button, and the sounds.
+> - `xp.css` is not used: it is over the CSS budget and bundles MS Sans Serif font files. The widgets are hand-written in `src/styles/xp.css`.
+
 ---
 
 ## 1. IP guardrails (important)

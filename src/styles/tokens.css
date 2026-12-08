@@ -19,4 +19,12 @@
   --font-title: 'Trebuchet MS', Tahoma, sans-serif;
   --font-hero: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
   --luna-line: linear-gradient(90deg, var(--xp-title-1), var(--xp-title-2), var(--xp-title-3));
+  --classic-face: #c0c0c0;
+  --classic-select: #000080;
+  --bevel-out:
+    inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --bevel-in:
+    inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+  --neon-pink: #ff2a6d;
+  --neon-line: linear-gradient(90deg, #7a0a5c, var(--neon-pink), #ff7a18, #ffd319);
 }

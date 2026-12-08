@@ -1,10 +1,11 @@
-import { h, svg } from '../lib/dom';
+import { h, mnemonic, svg } from '../lib/dom';
 import { playSound } from '../lib/sound';
 
 export interface MenuItem {
   label: string;
   hint?: string;
   icon?: string; // static SVG markup
+  separatorAfter?: boolean;
   onSelect: () => void;
 }
 
@@ -23,12 +24,18 @@ export function openMenu({ anchor, items }: { anchor: HTMLElement; items: MenuIt
         'button',
         { type: 'button', role: 'menuitem', tabindex: '-1', class: 'menu__item' },
         h('span', { class: 'menu__icon' }, item.icon ? svg(item.icon) : null),
-        h('span', { class: 'menu__label' }, item.label),
+        h('span', { class: 'menu__label' }, mnemonic(item.label)),
         item.hint ? h('span', { class: 'menu__hint' }, item.hint) : null,
       ),
     ),
   );
-  const menu = h('ul', { class: 'menu', role: 'menu' }, ...buttons);
+  const menu = h(
+    'ul',
+    { class: 'menu', role: 'menu' },
+    ...buttons.flatMap((li, i) =>
+      items[i].separatorAfter ? [li, h('li', { role: 'separator', class: 'menu__sep' })] : [li],
+    ),
+  );
   if (anchor.id) menu.setAttribute('aria-labelledby', anchor.id);
   const itemEls = buttons.map((li) => li.firstElementChild as HTMLButtonElement);
 
@@ -77,6 +84,15 @@ export function openMenu({ anchor, items }: { anchor: HTMLElement; items: MenuIt
       End: () => focusAt(-1),
       Escape: () => close(true),
     };
+    // Type-ahead: a letter jumps to the next item starting with it (the underlined mnemonic).
+    if (e.key.length === 1 && /\p{L}|\d/u.test(e.key)) {
+      const k = e.key.toLowerCase();
+      for (let n = 1; n <= items.length; n++) {
+        const j = (i + n) % items.length;
+        if (items[j].label.toLowerCase().startsWith(k)) return focusAt(j);
+      }
+      return;
+    }
     if (e.key === 'Tab') return close(true); // Tab then moves on from the anchor
     const action = keys[e.key];
     if (action) {

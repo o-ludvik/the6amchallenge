@@ -1,4 +1,4 @@
-import { h } from '../../lib/dom';
+import { h, mnemonic } from '../../lib/dom';
 import { getMonthOptions, getScheduleDays, type MonthOption } from '../../lib/dates';
 import { pickRandom } from '../../lib/random';
 import { playSound } from '../../lib/sound';
@@ -46,11 +46,12 @@ export function createMonthPicker(): HTMLButtonElement {
     {
       type: 'button',
       id: 'preset-schedule',
-      class: 'btn btn--page',
+      class: 'btn98 btn98--page',
+      accesskey: copy.presetButton.charAt(0).toLowerCase(),
       'aria-haspopup': 'menu',
       'aria-expanded': 'false',
     },
-    h('span', {}, copy.presetButton),
+    mnemonic(copy.presetButton),
     h('span', { class: 'btn__arrow', 'aria-hidden': 'true' }, '▼'),
   );
 
@@ -59,6 +60,7 @@ export function createMonthPicker(): HTMLButtonElement {
       anchor: button,
       items: getMonthOptions(new Date()).map((m) => ({
         label: m.label,
+        separatorAfter: m.isCurrent,
         hint: m.isCurrent ? copy.menuFromToday : undefined,
         icon: m.isCurrent ? calendarIcon(16) : undefined,
         onSelect: () => openSchedule(m),

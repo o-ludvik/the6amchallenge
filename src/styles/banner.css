@@ -1,13 +1,12 @@
 .banner {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   display: grid;
   place-items: center;
   height: 50vh;
   min-height: 320px;
   max-height: 640px;
-  background: #1f5fc4;
+  background: #2b0a4f;
 }
 .banner__art {
   position: absolute;
@@ -16,9 +15,9 @@
   height: 100%;
 }
 
-/* No transform / opacity / filter / z-index here: the blend must see the SVG. */
+/* Outrun chrome title: gradient-clipped fill with neon glow, dark outline on top. */
 .hero {
-  --hero-stroke: clamp(2px, 0.35vw, 4px);
+  --hero-stroke: clamp(1.5px, 0.25vw, 3px);
   position: relative;
   display: grid;
   margin: 0;
@@ -32,17 +31,43 @@
   text-align: left;
 }
 .hero__fill {
-  color: #fff;
-  mix-blend-mode: difference;
+  filter: drop-shadow(0 0 6px var(--neon-pink)) drop-shadow(0 0 18px rgba(255, 42, 109, 0.6));
+}
+.hero__fill .hero__main {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #bfe6ff 30%,
+    #4aa8ff 49%,
+    #1a0b3d 50%,
+    #ff5fb8 53%,
+    #ffd0ec 80%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .hero__stroke {
   color: transparent;
-  -webkit-text-stroke: var(--hero-stroke) #000;
+  -webkit-text-stroke: var(--hero-stroke) #1a0533;
 }
 .hero__the {
   display: block;
-  margin-left: 0.15em;
-  font-size: 0.4em;
+  width: max-content;
+  margin-left: 0.3em;
+  margin-bottom: 0.05em;
+  font-size: 0.45em;
+  transform: rotate(-6deg);
+  transform-origin: left bottom;
+}
+.hero__fill .hero__the {
+  color: #fff;
+}
+.hero__stroke .hero__the {
+  -webkit-text-stroke-color: var(--neon-pink);
 }
 
 @media (max-width: 639px) {

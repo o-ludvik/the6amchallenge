@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from '../content/config';
 import { speakerIcon } from './icons';
 
 export function createFooter(now: Date): HTMLElement {
-  const toggle = h('button', { type: 'button', class: 'btn btn--small footer__sound' });
+  const toggle = h('button', { type: 'button', class: 'btn98 btn98--small footer__sound' });
   const render = () => {
     const on = !isMuted();
     toggle.setAttribute('aria-pressed', String(on));
