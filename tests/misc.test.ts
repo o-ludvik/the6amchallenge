@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { pickRandom } from '../src/lib/random';
 import { normalizeName } from '../src/lib/text';
 import { rowHeightMm, TABLE_BODY_MM } from '../src/features/schedule/scheduleSheet';
-import { formatPrice } from '../src/content/config';
+import { formatCzk } from '../src/content/config';
 
 describe('pickRandom', () => {
   it('uses the injected rng, including the edges', () => {
@@ -26,8 +26,8 @@ describe('rowHeightMm', () => {
   });
 });
 
-describe('formatPrice', () => {
-  it('formats euros without decimals', () => {
-    expect(formatPrice(1)).toBe('€1');
+describe('formatCzk', () => {
+  it('formats crowns without decimals', () => {
+    expect(formatCzk(20)).toBe('20\u00a0Kč');
   });
 });

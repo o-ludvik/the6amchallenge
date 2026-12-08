@@ -1,5 +1,5 @@
 import { h, mnemonic } from '../../lib/dom';
-import { getMonthOptions, getScheduleDays, type MonthOption } from '../../lib/dates';
+import { capitalize, getMonthOptions, getScheduleDays, type MonthOption } from '../../lib/dates';
 import { pickRandom } from '../../lib/random';
 import { playSound } from '../../lib/sound';
 import { printDocument, setPrintable } from '../../lib/print';
@@ -15,7 +15,7 @@ import { createScheduleSheet } from './scheduleSheet';
 function openSchedule(month: MonthOption): void {
   const now = new Date();
   const sheet = createScheduleSheet({
-    monthLabel: month.label,
+    monthLabel: capitalize(month.label),
     days: getScheduleDays(month.year, month.monthIndex, now),
     quote: pickRandom(QUOTES),
     domain: SITE_DOMAIN,
@@ -59,7 +59,7 @@ export function createMonthPicker(): HTMLButtonElement {
     openMenu({
       anchor: button,
       items: getMonthOptions(new Date()).map((m) => ({
-        label: m.label,
+        label: capitalize(m.label),
         separatorAfter: m.isCurrent,
         hint: m.isCurrent ? copy.menuFromToday : undefined,
         icon: m.isCurrent ? calendarIcon(16) : undefined,

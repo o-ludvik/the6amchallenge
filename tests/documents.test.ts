@@ -6,13 +6,20 @@ import { DIPLOMAS } from '../src/content/diplomas';
 import { getScheduleDays } from '../src/lib/dates';
 
 describe('diploma document', () => {
+  it('keeps Czech diacritics in the name', () => {
+    const doc = createDiplomaDocument(DIPLOMAS[0], 'Řehoř Žluťoučký', new Date(2026, 11, 8));
+    expect(doc.querySelector('.diploma__name-text')!.textContent).toBe('Řehoř Žluťoučký');
+  });
+
   it('inserts the name as text only', () => {
     const evil = '<img src=x onerror="alert(1)"><script>alert(2)</script>';
     const doc = createDiplomaDocument(DIPLOMAS[0], evil, new Date(2026, 11, 8));
     expect(doc.querySelector('img, script')).toBeNull();
     expect(doc.querySelector('.diploma__name-text')!.textContent).toBe(evil);
-    expect(doc.textContent).toContain('Awarded on the 8th of December 2026');
-    expect(doc.textContent).toContain('The 10-Day Streak');
+    expect(doc.textContent).toContain('Uděleno dne 8. prosince 2026');
+    expect(doc.textContent).toContain('Desetidenní série');
+    expect(doc.textContent).toContain('za úspěšné zvládnutí desetidenní série:');
+    expect(doc.textContent).toContain('deset rán po sobě s budíkem v 6:00');
   });
 });
 
@@ -20,7 +27,7 @@ describe('schedule sheet', () => {
   it('renders one row per day with weekend classes', () => {
     const days = getScheduleDays(2027, 0, new Date(2026, 11, 8));
     const sheet = createScheduleSheet({
-      monthLabel: 'January 2027',
+      monthLabel: 'Leden 2027',
       days,
       quote: 'Q',
       domain: 'd.example',

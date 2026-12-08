@@ -1,12 +1,20 @@
 export const SITE_DOMAIN = '6am.oliverova-informatika.cz';
-export const CONTACT_EMAIL = 'hello@6amchallenge.example';
+export const CONTACT_EMAIL = 'oliverkov@email.cz';
+export const OPERATOR_NAME = 'DOPLNIT JMÉNO';
+export const LEGAL_UPDATED = '8. prosince 2026';
 
-export const PRICE_CUSTOM_SCHEDULE_EUR = 1;
-export const PRICE_STREAK_FREEZE_EUR = 1;
+export const GIFT = {
+  iban: 'CZ8720700000000058255137',
+  ibanDisplay: 'CZ87 2070 0000 0000 5825 5137',
+  amountCzk: 20,
+  message: 'DAR 6AM CHALLENGE', // SPAYD-safe: uppercase ASCII, no diacritics, ≤ 60 chars
+};
 
-const eur = new Intl.NumberFormat('en-IE', {
+const czk = new Intl.NumberFormat('cs-CZ', {
   style: 'currency',
-  currency: 'EUR',
+  currency: 'CZK',
   minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
 });
-export const formatPrice = (amount: number): string => eur.format(amount);
+/** "20 Kč" (with a non-breaking space, as Czech typography wants). */
+export const formatCzk = (amount: number): string => czk.format(amount);

@@ -34,7 +34,7 @@ export function createDiplomaDocument(
       h(
         'p',
         { class: 'diploma__body' },
-        ...d.body(def.daysInWords).map((line) => h('span', {}, line)),
+        ...d.body(def.achievement, def.daysInWords).map((line) => h('span', {}, line)),
       ),
       h('p', { class: 'diploma__achievement' }, def.achievement),
       h('p', { class: 'diploma__date' }, d.awarded(formatDiplomaDate(date))),

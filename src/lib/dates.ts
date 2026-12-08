@@ -1,19 +1,27 @@
 export interface MonthOption {
   year: number;
   monthIndex: number;
-  label: string;
+  label: string; // nominative, lowercase: "prosinec 2026"
   isCurrent: boolean;
 }
 
 export interface DayRow {
   date: Date;
-  label: string;
+  label: string; // "pondělí 1."
   isWeekend: boolean;
 }
 
-const monthYearFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
-const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long' });
-const weekdayFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long' });
+const LOCALE = 'cs-CZ';
+const monthYearFmt = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' });
+const weekdayFmt = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' });
+const longDateFmt = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+/** "prosinec 2026" → "Prosinec 2026" (Czech month names are lowercase mid-sentence). */
+export const capitalize = (s: string): string => s.charAt(0).toLocaleUpperCase(LOCALE) + s.slice(1);
 
 export function getMonthOptions(now: Date, count = 6): MonthOption[] {
   return Array.from({ length: count }, (_, i) => {
@@ -36,26 +44,16 @@ export function getScheduleDays(year: number, monthIndex: number, now: Date): Da
     const dow = date.getDay();
     rows.push({
       date,
-      label: `${weekdayFmt.format(date)} ${ordinal(day)}`,
+      label: `${weekdayFmt.format(date)} ${day}.`,
       isWeekend: dow === 0 || dow === 6,
     });
   }
   return rows;
 }
 
-export function ordinal(n: number): string {
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
-  const suffix = ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th';
-  return `${n}${suffix}`;
-}
-
+/** "8. prosince 2026" (Intl gives the genitive month form). */
 export function formatDiplomaDate(d: Date): string {
-  return `the ${ordinal(d.getDate())} of ${monthFmt.format(d)} ${d.getFullYear()}`;
-}
-
-export function monthLabel(year: number, monthIndex: number): string {
-  return monthYearFmt.format(new Date(year, monthIndex, 1));
+  return longDateFmt.format(d);
 }
 
 /** "2026-12-08" → local midnight. Rejects impossible dates like 2026-02-31. */
