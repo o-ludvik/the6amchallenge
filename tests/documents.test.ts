@@ -37,3 +37,30 @@ describe('schedule sheet', () => {
     expect(sheet.style.getPropertyValue('--row-h')).toBe('6.12mm');
   });
 });
+
+describe('custom sheet', () => {
+  it('renders every column type and inserts names as text only', async () => {
+    const { createCustomSheet } = await import('../src/features/custom/customSheet');
+    const evil = '<img src=x onerror=alert(1)>';
+    const days = getScheduleDays(2027, 1, new Date(2026, 11, 8));
+    const sheet = createCustomSheet({
+      monthLabel: 'Únor 2027',
+      days,
+      quote: 'Q',
+      domain: 'd.example',
+      orientation: 'landscape',
+      columns: [
+        { id: 'a', type: 'check', name: evil },
+        { id: 'b', type: 'text', name: 'Denní cíl' },
+        { id: 'c', type: 'mood', name: 'Nálada' },
+      ],
+    });
+    expect(sheet.querySelector('thead img')).toBeNull();
+    expect(sheet.querySelector('.cs__rot')!.textContent).toBe(evil);
+    expect(sheet.querySelectorAll('tbody tr')).toHaveLength(28);
+    expect(sheet.querySelectorAll('tbody .sheet__box')).toHaveLength(28);
+    expect(sheet.querySelectorAll('tbody .cs__mood')).toHaveLength(28);
+    expect(sheet.querySelectorAll('col')).toHaveLength(4);
+    expect(sheet.classList.contains('paper--landscape')).toBe(true);
+  });
+});

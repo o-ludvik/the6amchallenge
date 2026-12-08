@@ -17,7 +17,35 @@ export interface SheetInput {
   domain: string;
 }
 
-/** Builds the A4 portrait sheet at real size. Pure function of its inputs. */
+/** Title, month and name line. `compact` puts them on one line (landscape sheets). */
+export const sheetHeader = (monthLabel: string, compact = false): HTMLElement =>
+  h(
+    'header',
+    { class: compact ? 'sheet__header sheet__header--compact' : 'sheet__header' },
+    h('div', { class: 'sheet__title' }, SITE_TITLE),
+    h('div', { class: 'sheet__month' }, monthLabel),
+    h(
+      'div',
+      { class: 'sheet__name' },
+      h('span', {}, copy.schedule.nameLabel),
+      h('span', { class: 'sheet__line' }),
+    ),
+  );
+
+export const sheetFooter = (quote: string, domain: string, compact = false): HTMLElement =>
+  h(
+    'footer',
+    { class: compact ? 'sheet__footer sheet__footer--compact' : 'sheet__footer' },
+    h('p', { class: 'sheet__quote' }, quote),
+    h(
+      'div',
+      { class: 'sheet__meta' },
+      svg(sunHillIcon(compact ? 20 : 28, true)),
+      h('span', {}, domain),
+    ),
+  );
+
+/** Builds the A4 portrait preset sheet at real size. Pure function of its inputs. */
 export function createScheduleSheet({ monthLabel, days, quote, domain }: SheetInput): HTMLElement {
   const rows = days.map((d) =>
     h(
@@ -31,18 +59,7 @@ export function createScheduleSheet({ monthLabel, days, quote, domain }: SheetIn
   const sheet = h(
     'article',
     { class: 'paper paper--portrait sheet' },
-    h(
-      'header',
-      { class: 'sheet__header' },
-      h('div', { class: 'sheet__title' }, SITE_TITLE),
-      h('div', { class: 'sheet__month' }, monthLabel),
-      h(
-        'div',
-        { class: 'sheet__name' },
-        h('span', {}, copy.schedule.nameLabel),
-        h('span', { class: 'sheet__line' }),
-      ),
-    ),
+    sheetHeader(monthLabel),
     h(
       'table',
       { class: 'sheet__table' },
@@ -58,12 +75,7 @@ export function createScheduleSheet({ monthLabel, days, quote, domain }: SheetIn
       ),
       h('tbody', {}, ...rows),
     ),
-    h(
-      'footer',
-      { class: 'sheet__footer' },
-      h('p', { class: 'sheet__quote' }, quote),
-      h('div', { class: 'sheet__meta' }, svg(sunHillIcon(28, true)), h('span', {}, domain)),
-    ),
+    sheetFooter(quote, domain),
   );
   sheet.style.setProperty('--row-h', `${rowHeightMm(days.length)}mm`);
   return sheet;

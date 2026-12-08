@@ -22,6 +22,7 @@ export interface ModalOptions {
 
 export interface ModalHandle {
   dialog: HTMLDialogElement;
+  buttons: HTMLButtonElement[];
   close: () => void;
 }
 
@@ -101,5 +102,5 @@ export function openModal(opts: ModalOptions): ModalHandle {
   const primary = buttons[opts.buttons.findIndex((b) => b.primary)];
   (opts.initialFocus ?? primary ?? closeBtn).focus();
 
-  return { dialog, close };
+  return { dialog, buttons, close };
 }

@@ -5,6 +5,7 @@ export interface MenuItem {
   label: string;
   hint?: string;
   icon?: string; // static SVG markup
+  glyph?: string; // or a text symbol for the icon column
   separatorAfter?: boolean;
   onSelect: () => void;
 }
@@ -23,7 +24,7 @@ export function openMenu({ anchor, items }: { anchor: HTMLElement; items: MenuIt
       h(
         'button',
         { type: 'button', role: 'menuitem', tabindex: '-1', class: 'menu__item' },
-        h('span', { class: 'menu__icon' }, item.icon ? svg(item.icon) : null),
+        h('span', { class: 'menu__icon' }, item.icon ? svg(item.icon) : (item.glyph ?? null)),
         h('span', { class: 'menu__label' }, mnemonic(item.label)),
         item.hint ? h('span', { class: 'menu__hint' }, item.hint) : null,
       ),
@@ -39,7 +40,8 @@ export function openMenu({ anchor, items }: { anchor: HTMLElement; items: MenuIt
   if (anchor.id) menu.setAttribute('aria-labelledby', anchor.id);
   const itemEls = buttons.map((li) => li.firstElementChild as HTMLButtonElement);
 
-  document.body.append(menu);
+  // Inside a modal the menu must live in the dialog too, or the top layer would hide it.
+  (anchor.closest('dialog') ?? document.body).append(menu);
   anchor.setAttribute('aria-expanded', 'true');
 
   // Position under the anchor (left edges aligned), flip above if no room.

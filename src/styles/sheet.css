@@ -83,8 +83,8 @@
 }
 .sheet__box {
   display: inline-block;
-  width: 5mm;
-  height: 5mm;
+  width: var(--box, 5mm);
+  height: var(--box, 5mm);
   border: 1pt solid #000;
   background: #fff;
   vertical-align: middle;
@@ -107,4 +107,84 @@
   align-items: center;
   justify-content: space-between;
   font-size: 8pt;
+}
+
+/* Custom schedule: compact landscape blocks (heights must match TABLE_AREA_MM in layout.ts) */
+.sheet--compact {
+  padding: 10mm 12mm;
+}
+.sheet__header--compact {
+  display: flex;
+  align-items: baseline;
+  gap: 8mm;
+  height: 16mm;
+  border-bottom: 3pt double #000;
+}
+.sheet__header--compact .sheet__title {
+  padding: 0;
+  border: 0;
+  font-size: 20pt;
+}
+.sheet__header--compact .sheet__month {
+  margin: 0;
+  font-size: 14pt;
+}
+.sheet__header--compact .sheet__name {
+  margin: 0 0 0 auto;
+}
+.sheet__footer--compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+  height: 10mm;
+  padding-top: 2mm;
+}
+.sheet__footer--compact .sheet__quote {
+  margin: 0;
+}
+
+.cs__table {
+  width: var(--table-w);
+}
+.cs__table th {
+  height: var(--head-h);
+  padding: 0 2mm 1mm;
+  vertical-align: bottom;
+  font-size: 9pt;
+  overflow: hidden;
+}
+.cs__table th:first-child {
+  width: auto;
+}
+.cs__table th.cs__th--rot {
+  padding: 1.5mm 0;
+  text-align: center;
+}
+.cs__rot {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font-size: 8.5pt;
+}
+.cs__table td {
+  padding: 0 2mm;
+}
+.cs__table td.sheet__check {
+  padding: 0;
+}
+.cs__table td.cs__text {
+  vertical-align: bottom;
+}
+.cs__line {
+  display: block;
+  margin-bottom: 1.2mm;
+  border-bottom: 0.4pt solid #aaa;
+}
+.cs__mood {
+  display: inline-block;
+  width: auto;
+  height: min(5mm, calc(var(--row-h) - 1mm));
+  vertical-align: middle;
 }
