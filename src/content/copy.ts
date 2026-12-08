@@ -14,7 +14,6 @@ export const copy = {
   giftCaption: `Líbí se ti výzva? Můžeš mi poslat dobrovolný dar ${gift}.`,
 
   menuFromToday: 'od dneška',
-  comingSoon: 'Již brzy!',
 
   schedule: {
     modalTitle: (month: string) => `Připravený rozvrh — ${month}`,

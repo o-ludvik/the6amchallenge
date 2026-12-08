@@ -2,72 +2,55 @@
 
 ## 1. Concept
 
-**The 6am Challenge** is a just-for-fun website that challenges the reader to wake up at 6 am every day and keep the streak going. There is nothing to sign up for. The site gives you two printable things:
+**The 6am Challenge** is a just-for-fun Czech website that challenges the reader to wake up at 6 am every day and keep the streak going. There is nothing to sign up for. The site gives you:
 
-1. **A monthly schedule sheet**: one row per day with a checkbox. You tick it when you got up at 6 and didn't go back to sleep.
-2. **A "10 days streak diploma"**: a mock-formal certificate you print once you've done 10 days in a row.
+1. **Připravený rozvrh** (preset schedule): a monthly A4 sheet with one row per day and a checkbox.
+2. **Vlastní rozvrh** (custom schedule): a builder for your own sheet with checkbox, blank-field and mood columns, in portrait or landscape.
+3. **Zmrazit sérii** (streak freeze): overslept? Play one of five original anime-style "SÉRIE OBNOVENA!" animations.
+4. **Diplom za 10denní sérii**: a mock-formal certificate to print once you've done 10 days in a row.
+5. **Poslat dar 🎁**: an optional, voluntary 20 Kč gift by bank transfer (QR Platba).
 
-The tone is nostalgic, cheeky and warm. The whole page is styled like **Windows XP (classic blue Luna theme)**, opening with a big sunrise-over-a-meadow banner.
+The tone is nostalgic, cheeky and warm. The page mixes an outrun-neon banner, classic-grey page buttons and Windows XP (Luna blue) dialogs.
 
 ## 2. Principles
 
-| Principle                     | Meaning in practice                                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Paper & honour                | No accounts, no backend, no database, no tracking. Progress lives on paper.                                      |
-| Privacy by construction       | No cookies, no web storage, no analytics, no third-party requests. The site can truthfully say "nothing stored". |
-| XP nostalgia, original assets | Look and feel of XP, but every image, cursor, icon and sound is our own (or MIT `xp.css`).                       |
-| Lightweight but growable      | Vite + TypeScript, no framework. npm packages allowed when they earn their place.                                |
-| Print is a first-class output | Printed sheets and diplomas must fit exactly one A4 page and look great.                                         |
-| English UI, EUR prices        | All copy in English. The prices shown for future paid features are **€1**.                                       |
+| Principle | Meaning in practice |
+|---|---|
+| Paper & honour | No accounts, no backend, no database, no tracking. Progress lives on paper. |
+| Free, gifts voluntary | Every feature is free. A 20 Kč gift is optional, never verified, and never framed as a price. |
+| Privacy by construction | No cookies, no web storage, no analytics, no third-party requests. The site can truthfully say "Nic se neukládá". |
+| Original assets | XP look and feel, but every image, cursor, icon, animation and sound is our own. |
+| Lightweight but growable | Vite + TypeScript, no framework. Heavy features are lazy-loaded. |
+| Print is a first-class output | Every sheet and the diploma fit exactly one A4 page. |
+| Czech UI, CZK | All copy is in Czech (the brand name stays English). Amounts are shown as `20 Kč`. |
 
 ## 3. Page anatomy (top to bottom)
 
-1. **Banner**: 50% of viewport height. An original illustrated meadow with rolling green hills, a cool morning-gradient sky and the sun rising in the bottom-left.
-2. **Hero title**: "The 6am Challenge", centred both ways on the banner. Black outline; the letters' fill is the **inverted colour** of whatever banner pixel is behind them. Font with an XP-logo feel.
-3. **Intro paragraph**: "You don't have to do anything. Just wake up at 6 and don't go back to sleep."
-4. **Button row 1**: `Preset schedule` · `Custom schedule` (caption: costs €1) · `Buy a streak freeze` (caption: costs €1)
-5. **Button row 2** (left-aligned): `10 days streak diploma`. A shiny, gold-ish showpiece button with a trophy icon.
-6. **Footer**: reserved space with a privacy line, a contact placeholder, a "Terms & privacy, coming soon" placeholder and a sound on/off toggle.
+1. **Banner** (50 vh): outrun neon sunrise with a striped sun, neon-rimmed hills and a glowing grid floor.
+2. **Hero title**: "The 6am Challenge" in chrome with a neon glow.
+3. **Intro**: „Nemusíš dělat nic zvláštního. Prostě vstaň v šest a už si nelehej.“
+4. **Row 1**: `Připravený rozvrh ▼` · `Vlastní rozvrh` · `Zmrazit sérii`, the last two with captions about the voluntary gift.
+5. **Row 2** (left-aligned): the trophy and the gold showpiece button `Diplom za 10denní sérii`.
+6. **Row 3** (left-aligned): `Poslat dar 🎁` with its caption.
+7. **Footer**: privacy line, contact e-mail, the link `Informace o darech a soukromí`, and the sound toggle.
+
+A second static page, **`/informace/`**, explains how gifts work and states the privacy rules.
 
 ## 4. Scope
 
-### Milestone 1 (build now)
+### Done (milestones 1 + 2)
 
-- Banner + hero title (inverted-colour effect)
-- XP-styled UI elements: buttons, context menu, modal windows, message box, inputs, balloon tooltips
-- Custom XP-style cursors (arrow / hand on clickable / I-beam on text inputs)
-- Synthesized UI sounds (Web Audio, no audio files) with a mute toggle
-- **Preset schedule**: month context menu (current + next 5 months) → modal with A4 portrait B&W sheet → Print
-- **10 days streak diploma**: form modal (name + completion date) → A4 landscape diploma → Print. Built as a template so 30/100-day diplomas can be added later via config.
-- **Custom schedule** and **Streak freeze** buttons: visible, with €1 captions. Clicking opens an XP message box saying "coming soon".
-- Footer with reserved legal/contact space
-- Static deployment to **GitHub Pages with a custom domain**
+- Banner, hero, page buttons, XP dialogs, balloons, original cursors, synthesized sounds with a mute toggle
+- Preset schedule, diploma, custom schedule builder, streak freeze animations
+- Voluntary gift dialog (question → QR Platba), standalone gift button, fireworks and jingle
+- Czech localisation; the info page; static deployment to GitHub Pages with a custom domain
 
-### Milestone 2 (later, see `04-roadmap-m2.md`)
+### Out of scope (unless revisited)
 
-- Custom schedule (paid, €1)
-- Streak freeze (paid, €1)
-- Payment via PayPal
-- Real Terms & Privacy pages and operator details
+Accounts, online streak tracking, notifications, alarms, social sharing, analytics, payment providers, other languages.
 
-### Out of scope (all milestones unless revisited)
+## 5. Open values the owner must fill in
 
-Accounts, streak tracking online, notifications, alarms, social sharing, analytics, i18n (but copy is centralised so Czech could be added later).
-
-## 5. Build order for Claude Code
-
-Work in this order. Each step ends in a working, committed state.
-
-1. **Scaffold**: Vite + TS, lint/format/test tooling, folder structure, GitHub Actions deploy workflow, `CNAME`. (`03-codebase.md`)
-2. **Design tokens & base styles**: xp.css import, Luna tokens, page background, fonts self-hosted, cursors. (`01-aesthetics.md` §2–4, §9)
-3. **Banner + hero title**: SVG meadow, inverted-colour title with outline. (`01-aesthetics.md` §5–6)
-4. **Core components**: button variants, context menu, modal window, message box, balloon tooltip, sound engine. (`01-aesthetics.md` §7–8, §10)
-5. **Preset schedule feature** + date logic + unit tests + print engine. (`02-features.md` §3)
-6. **Diploma feature**: form, validation, diploma document, seal, guilloche, print. (`02-features.md` §4)
-7. **Paid placeholders + footer + meta** (favicon, OG image, title/description, CSP). (`02-features.md` §5–6)
-8. **QA pass**: keyboard, screen reader labels, reduced motion, print preview in Chrome/Firefox/Safari, mobile layout. (`02-features.md` §8)
-
-## 6. Open values the owner must fill in
-
-- `SITE_DOMAIN` (e.g. `6amchallenge.com`): used in `public/CNAME`, the sheet footer URL and meta tags. Use the placeholder `6amchallenge.example` until set.
-- `CONTACT_EMAIL` placeholder in `src/content/config.ts`.
+- `OPERATOR_NAME` in `src/content/config.ts` (currently `DOPLNIT JMÉNO`, shown on `/informace/`).
+- `LEGAL_UPDATED`: update it whenever the info page text changes.
+- `SITE_DOMAIN`, `CONTACT_EMAIL` and `GIFT` (IBAN, amount, message) are set in the same file. A unit test checks that the IBAN is valid.

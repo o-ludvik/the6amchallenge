@@ -16,11 +16,21 @@ import { createBanner } from './components/banner';
 import { createFooter } from './components/footer';
 import { createMonthPicker } from './features/schedule/monthPicker';
 import { createDiplomaButton } from './features/diploma/diplomaForm';
-import * as customSchedule from './features/paid/customSchedule';
-import * as streakFreeze from './features/paid/streakFreeze';
-import { createGiftButton } from './features/gift/gift';
+import { askForGift, createGiftButton } from './features/gift/gift';
 
-const paidButton = (label: string, caption: string, open: () => void) =>
+// Both features are free; each first asks about a voluntary gift, then lazy-loads its module.
+const openCustomSchedule = () =>
+  askForGift(
+    copy.gift.featureCustom,
+    () => void import('./features/custom/builder').then((m) => m.openCustomSchedule()),
+  );
+const openStreakFreeze = () =>
+  askForGift(
+    copy.gift.featureFreeze,
+    () => void import('./features/freeze/freeze').then((m) => m.openFreeze()),
+  );
+
+const featureButton = (label: string, caption: string, open: () => void) =>
   h(
     'div',
     { class: 'action' },
@@ -49,8 +59,8 @@ app.replaceChildren(
       'div',
       { class: 'actions' },
       h('div', { class: 'action' }, createMonthPicker()),
-      paidButton(copy.customButton, copy.customCaption, customSchedule.open),
-      paidButton(copy.freezeButton, copy.freezeCaption, streakFreeze.open),
+      featureButton(copy.customButton, copy.customCaption, openCustomSchedule),
+      featureButton(copy.freezeButton, copy.freezeCaption, openStreakFreeze),
     ),
     h('div', { class: 'actions actions--diploma' }, ...DIPLOMAS.map(createDiplomaButton)),
     h('div', { class: 'actions actions--gift' }, createGiftButton()),

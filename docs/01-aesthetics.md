@@ -7,7 +7,8 @@ Goal: anyone who used a PC in 2003 smiles within one second. The page itself is 
 > - **Hero title:** chrome gradient fill (sky-blue top, pink bottom) with a neon-pink glow and a dark outline. "The" is in white neon with a pink outline. This replaces the inverted-colour effect.
 > - **Page buttons and the month dropdown:** classic grey (pre-Luna) look: `#C0C0C0` face, 3D bevel, navy `#000080` highlight, underlined first-letter mnemonic (with `accesskey` and menu type-ahead), etched separators. The page background is classic silver.
 > - **Unchanged:** XP Luna modals and message boxes, the gold showpiece diploma button, and the sounds.
-> - `xp.css` is not used: it is over the CSS budget and bundles MS Sans Serif font files. The widgets are hand-written in `src/styles/xp.css`.
+> - `xp.css` is not used: it is over the CSS budget and bundles MS Sans Serif font files. The widgets are hand-written in `src/styles/xp.css`. Read every "xp.css" below as "our own XP-style CSS".
+> - **Milestone 2 additions:** the gift dialogs, fireworks and the custom schedule builder (§7.8–7.10), the freeze animations (§13), the custom sheet print look (§12.3), and the `gift` / `restore` sounds (§10). All visible text is Czech.
 
 ---
 
@@ -15,7 +16,7 @@ Goal: anyone who used a PC in 2003 smiles within one second. The page itself is 
 
 - Do **not** use or trace the Bliss photograph, the Windows flag logo, Microsoft fonts' files, original XP cursor files or XP sound files.
 - Draw everything originally (SVG / CSS), "in the spirit of" XP.
-- `xp.css` (npm, MIT licence) is allowed as the base for XP UI widgets.
+- No existing anime or cartoon characters, GIFs or videos (freeze animations are our own SVG drawings).
 - Never write "Windows" or "Microsoft" anywhere on the site.
 
 ---
@@ -148,7 +149,7 @@ Base: `xp.css` (import its CSS once in `main.ts`). Override or extend in `src/st
 - xp.css button look: rounded 3px, light gradient face, blue-ish border, orange hover glow, pressed state.
 - Min-width 200px, height 40px, font 15px Tahoma.
 - `Preset schedule` shows a small ▼ arrow on the right (it opens a menu).
-- Paid buttons look normal (not greyed out). A small grey "€1" badge may sit in the caption. Clicking opens the "coming soon" message box.
+- `Vlastní rozvrh` and `Zmrazit sérii` carry gift captions under them (12px). They open the gift question first (§7.8).
 
 ### 7.2 Showpiece button (`10 days streak diploma`)
 
@@ -185,7 +186,7 @@ Built on `<dialog>` + xp.css `.window`:
 - Size: `min(1100px, 94vw)` × `min(92vh, 900px)` for document previews. The diploma form modal is small (420px wide).
 - Open: 120ms scale-from-0.97 + fade (none under reduced motion).
 
-### 7.5 Message box ("coming soon")
+### 7.5 Message box
 
 A small XP dialog: title "The 6am Challenge", an original **info icon** (blue circle with a white "i") on the left, the message on the right, a single centred `OK` button. Plays the "ding" sound.
 
@@ -198,6 +199,21 @@ xp.css text input and date input. Labels in Tahoma 13px, above the field.
 For form errors, use the XP balloon: `--xp-balloon` background, 1px black border, 8px radius, a tail pointing to the field, a bold title line with a small warning icon, then the message. Dismiss on input or after 6s.
 
 ---
+
+### 7.8 Gift dialogs
+
+- Question: a small window (420px) with the title `Zvaž dobrovolný dar 🎁` and an original gift icon (red box, gold ribbon). A bold first line, then the question. Primary button `Ano, pošlu dar 🎁`.
+- QR window (560px): on the left, a white inset panel (sunken bevel) with the QR code at 220px (crisp `image-rendering: pixelated`), the plain bold label `QR Platba`, and the details as a small definition list (IBAN in a monospace font, with a tiny `Kopírovat` button). The thank-you text is on the right. Below 640px the panel stacks above the text.
+
+### 7.9 Fireworks
+
+Canvas particles in the XP palette + gold, drawn with additive blending and fading trails, above every dialog. Reduced motion: a small static 🎉 balloon instead.
+
+### 7.10 Custom schedule builder
+
+- The builder sits inside a large XP window. The panel uses 12px text, an XP `<select>`, radios in an etched fieldset, and a white list box with a 1px `#7F9DB9` border.
+- Column rows: `⋮⋮` handle (grab cursor), type glyph, text field, tiny ▲ ▼ ✕ buttons. A row being dragged gets a light-blue fill and a dotted outline.
+- The fit warning is a balloon-yellow box. The idea links are small underlined blue buttons.
 
 ## 8. Cursors (original, XP-style)
 
@@ -261,9 +277,11 @@ All sounds are generated with the **Web Audio API** in `src/lib/sound.ts`. There
 | Any button press               | Soft tick: square wave 1800 Hz, 12 ms, fast decay                     |
 | Context menu opens             | Quick "pop": sine 600 → 900 Hz glide, 50 ms                           |
 | Menu item chosen / modal opens | Two-note chime: sine E5 then B5, 80 ms each, gentle release           |
-| Message box ("coming soon")    | "Ding": sine 880 Hz + 1320 Hz partial, 400 ms exponential decay       |
+| Message box                    | "Ding": sine 880 Hz + 1320 Hz partial, 400 ms exponential decay       |
 | Diploma created                | Mini fanfare: triangle C5–E5–G5–C6, 90 ms each, last note held 300 ms |
 | Validation error               | Low "bonk": sine 220 Hz, 120 ms                                       |
+| Gift sent                      | Jingle: triangle G5–B5–D6–G6, 70 ms each, then a held G6+B6 chord for 400 ms through a short feedback-delay reverb |
+| Freeze climax                  | Bandpass noise sweep 300 → 3200 Hz (whoosh, 0.35 s), then a sine thump 95 → 40 Hz |
 
 Rules:
 
@@ -307,3 +325,27 @@ It prints in colour but must stay readable in B&W.
 - **Signatures:** two signature lines left and right of the seal, each with a script "signature" (Pinyon Script) above a thin line and a small-caps role below. See copy.
 - XP nods: Luna-blue ribbon tails, green Start-button-like seal centre, the meadow emblem.
 - Set `print-color-adjust: exact` / `-webkit-print-color-adjust: exact` on the diploma.
+
+### 12.3 Custom schedule (A4 portrait or landscape, black & white)
+
+- Same visual language as §12.1. Landscape uses a compact one-line header (title · month · `Jméno:` line, with a double rule under it) and a one-line footer.
+- Checkbox and mood headers are rotated to read bottom-to-top, 8.5pt bold. The header row height follows the longest rotated name.
+- Mood cells: three hairline faces (happy, neutral, sad), our own drawing. Blank-field cells: a light grey baseline.
+
+---
+
+## 13. Streak freeze animations ("SÉRIE OBNOVENA!")
+
+Original SVG + CSS animations (viewBox 720×420). Each lasts about 3.4 s with the climax at about 70 %.
+
+| Animation | Build-up | Climax / final frame |
+|---|---|---|
+| Ledová kostka | A small flame inside a translucent ice cube; white cracks draw in; the cube jitters | The cube shatters into shards; the flame bursts up big and bright with an orange glow |
+| Kohout | A chibi rooster (white body, red comb, blue/green tail) on the meadow hill puffs up | Its beak opens, a `KIKIRIKÍ!` bubble pops, and the sun jumps up behind it |
+| Budík | A red retro alarm clock with gold bells shakes harder and harder | Confetti explodes out; the hands snap to 6:00 |
+| Východ slunce | The meadow at night with stars | The sun bursts over the hill with rotating rays and a lens flare; the sky sweeps to morning |
+| Nabíjení | An XP progress dialog `Obnovuji sérii…` fills faster and faster | The bar overflows the track, the window shakes, lightning sparks fly, `100 %` appears |
+
+- Shared effects at the climax: white radial manga speed lines, a single white impact flash (≤ 1 per play), four-point sparkles, a zoom (1 → 1.1 → 1) and a 0.45 s screen shake.
+- Overlay: `SÉRIE OBNOVENA!` in Libre Franklin 900 italic, white with a thick black stroke and a hard drop shadow, rotated −4°. It slams in from 2.5× with a bounce. The sub-line follows 0.45 s later.
+- CSS convention: plain styles are the final frame. Under `prefers-reduced-motion: reduce` every animation is removed, so the final frame shows statically.

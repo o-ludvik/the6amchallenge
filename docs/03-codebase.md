@@ -2,133 +2,95 @@
 
 ## 1. Stack
 
-| Concern       | Choice                                                                                                                 | Why                                                                            |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Build         | **Vite** (latest stable)                                                                                               | Fast, tiny output, easy to add packages later                                  |
-| Language      | **TypeScript**, `strict: true`                                                                                         | Safety without a framework                                                     |
-| UI            | **Vanilla DOM** + a tiny `h()` helper                                                                                  | Lightweight; the page is small. A framework can be added later if M2 needs it. |
-| XP widgets    | `xp.css` (npm, MIT)                                                                                                    | Proven XP look for buttons, windows and inputs                                 |
-| Fonts         | `@fontsource/libre-franklin`, `@fontsource/unifrakturmaguntia`, `@fontsource/pinyon-script`, `@fontsource/eb-garamond` | Self-hosted, no third-party requests                                           |
-| Tests         | **Vitest** (+ `jsdom` environment for DOM tests)                                                                       | Same toolchain as Vite                                                         |
-| Lint/format   | ESLint (flat config) + `typescript-eslint` + Prettier                                                                  | Consistency                                                                    |
-| Asset scripts | `sharp` (devDependency only)                                                                                           | Export cursor PNGs, favicons and the OG image from SVG                         |
-| Runtime       | Node 22 LTS for development                                                                                            |                                                                                |
-| Hosting       | **GitHub Pages** via GitHub Actions, custom domain                                                                     | Free, static                                                                   |
+| Concern | Choice | Why |
+|---|---|---|
+| Build | **Vite**, multi-page (`index.html`, `informace/index.html`) | Fast, tiny output, code-splitting for lazy features |
+| Language | **TypeScript**, `strict: true` | Safety without a framework |
+| UI | **Vanilla DOM** + a tiny `h()` helper | The site is small |
+| XP widgets | Hand-written CSS in `src/styles/xp.css` | `xp.css` was dropped: over the CSS budget and it bundles MS Sans Serif font files |
+| Fonts | `@fontsource/libre-franklin`, `unifrakturmaguntia`, `pinyon-script`, `eb-garamond` | Self-hosted, `latin-ext` for Czech |
+| QR code | `qrcode` (MIT), lazy-loaded | Local QR Platba rendering, no external service |
+| Tests | **Vitest** (+ `jsdom` for DOM tests) | Same toolchain as Vite |
+| Lint/format | ESLint (flat config) + `typescript-eslint` + Prettier (`CLAUDE.md` and `docs/` are ignored) | Consistency |
+| Asset scripts | `sharp` (dev only) | Cursor PNGs, favicons and the OG image from SVG |
+| Hosting | **GitHub Pages** via GitHub Actions, custom domain | Free, static |
 
-Verify package names and current versions at install time. Pin with a lockfile (`package-lock.json`).
-Runtime dependencies should stay to: `xp.css` + the fontsource packages. Anything else must justify itself.
+Runtime dependencies: the fontsource packages + `qrcode`. Anything else must justify itself.
 
 ## 2. Folder structure
 
 ```
 /
-├─ CLAUDE.md
-├─ docs/                         # these spec documents
-├─ index.html                    # page shell, meta, CSP, <div id="app">, <div id="print-root">
-├─ public/
-│  ├─ CNAME                      # custom domain (one line)
-│  ├─ robots.txt
-│  ├─ favicon.svg, favicon-32.png, apple-touch-icon.png
-│  ├─ og-image.png
-│  └─ cursors/ arrow.svg arrow.png hand.svg hand.png ibeam.svg ibeam.png
-├─ scripts/
-│  └─ export-assets.mjs          # sharp: SVG → PNG (cursors, favicons, og-image)
+├─ CLAUDE.md, docs/
+├─ index.html                    # main page: meta, CSP, #app, #print-root
+├─ informace/index.html          # info page (second Vite input)
+├─ public/                       # CNAME, robots.txt, favicons, og-image.png, cursors/
+├─ scripts/export-assets.mjs     # sharp: SVG → PNG
 ├─ src/
-│  ├─ main.ts                    # imports styles, renders page, wires features
+│  ├─ main.ts                    # main page: styles, layout, feature wiring (lazy imports)
+│  ├─ info.ts                    # info page renderer
 │  ├─ content/
-│  │  ├─ config.ts               # SITE_DOMAIN, CONTACT_EMAIL, prices, currency formatter
-│  │  ├─ copy.ts                 # all UI strings
+│  │  ├─ config.ts               # SITE_DOMAIN, CONTACT_EMAIL, OPERATOR_NAME, LEGAL_UPDATED, GIFT, formatCzk
+│  │  ├─ copy.ts                 # all UI strings (Czech)
 │  │  ├─ quotes.ts               # motivational quotes
-│  │  └─ diplomas.ts             # DiplomaDefinition[]
+│  │  ├─ diplomas.ts             # DiplomaDefinition[]
+│  │  └─ legal.ts                # info page content
 │  ├─ lib/
-│  │  ├─ dom.ts                  # h(), qs(), focus helpers
-│  │  ├─ dates.ts                # month list, day ranges, ordinals, formatting (pure functions)
-│  │  ├─ random.ts               # pickRandom (injectable RNG for tests)
-│  │  ├─ sound.ts                # Web Audio synth + mute state (in memory)
-│  │  ├─ print.ts                # print engine (see §6)
-│  │  └─ fitPreview.ts           # scales A4 paper into the modal preview
-│  ├─ components/
-│  │  ├─ banner.ts               # SVG meadow + hero title
-│  │  ├─ button.ts               # standard + showpiece variants
-│  │  ├─ contextMenu.ts          # generic accessible XP menu
-│  │  ├─ modal.ts                # generic XP <dialog> window
-│  │  ├─ messageBox.ts           # info message box built on modal
-│  │  ├─ balloon.ts              # XP validation balloon
-│  │  ├─ footer.ts
-│  │  └─ icons.ts                # original inline SVG icons
+│  │  ├─ dom.ts                  # h(), svg() for static markup, mnemonic()
+│  │  ├─ dates.ts                # cs-CZ month list, day rows, diploma date (pure)
+│  │  ├─ random.ts, text.ts      # pickRandom (injectable rng), normalizeName
+│  │  ├─ spayd.ts                # QR Platba string + IBAN mod-97
+│  │  ├─ sound.ts                # Web Audio synth + mute flag (in memory)
+│  │  ├─ fireworks.ts            # top-layer canvas fireworks
+│  │  ├─ print.ts                # print engine (§6)
+│  │  └─ fitPreview.ts           # scales A4 paper into the preview
+│  ├─ components/                # banner, contextMenu, modal, messageBox, balloon, docPreview, footer, icons
 │  ├─ features/
-│  │  ├─ schedule/
-│  │  │  ├─ monthPicker.ts       # button + context menu wiring
-│  │  │  └─ scheduleSheet.ts     # builds the A4 sheet DOM
-│  │  ├─ diploma/
-│  │  │  ├─ diplomaForm.ts
-│  │  │  ├─ diplomaDocument.ts   # builds the A4 landscape diploma DOM
-│  │  │  ├─ seal.ts              # SVG seal from DiplomaDefinition
-│  │  │  └─ guilloche.ts         # generated SVG border pattern
-│  │  └─ paid/
-│  │     ├─ customSchedule.ts    # open() → "coming soon" in M1
-│  │     └─ streakFreeze.ts      # open() → "coming soon" in M1
-│  └─ styles/
-│     ├─ tokens.css  base.css  xp-overrides.css  cursors.css
-│     ├─ banner.css  buttons.css  menu.css  modal.css  balloon.css  footer.css
-│     ├─ sheet.css   diploma.css
-│     └─ print.css
-├─ tests/ (or colocated *.test.ts)
+│  │  ├─ schedule/               # monthPicker.ts, scheduleSheet.ts (+ shared sheetHeader/sheetFooter)
+│  │  ├─ diploma/                # diplomaForm.ts, diplomaDocument.ts, seal.ts, guilloche.ts
+│  │  ├─ gift/gift.ts            # askForGift, openGiftQr, createGiftButton, in-memory giftSent
+│  │  ├─ custom/                 # layout.ts (pure), customSheet.ts, builder.ts  — lazy
+│  │  └─ freeze/                 # freeze.ts, freeze.css, pick.ts, animations/*.ts — lazy
+│  └─ styles/                    # tokens, base, xp (widgets + builder + gift + info), banner, sheet, diploma, print
+├─ tests/                        # Vitest: dates, spayd, customLayout, freeze, misc, documents (jsdom)
 ├─ .github/workflows/deploy.yml
-├─ vite.config.ts  tsconfig.json  eslint.config.js  .prettierrc  package.json
+└─ vite.config.ts  tsconfig.json  eslint.config.js  .prettierrc  package.json
 ```
 
 ## 3. Conventions
 
-- Each component exports a `create…()` function that returns an `HTMLElement` (plus an optional `destroy()`). No global mutable state, except the sound mute flag and the single "currently open overlay" registry.
-- **Security:** never assign user input to `innerHTML`. Static SVG strings from our own code may be inserted with `innerHTML`.
-- Pure logic (dates, ordinals, random picking, name normalisation) lives in `lib/` and is unit-tested. Pass `now: Date` and `rng: () => number` in as parameters so tests are deterministic.
-- CSS: plain CSS files, BEM-ish class names (`.hero__fill`), tokens via custom properties. No CSS framework apart from xp.css.
-- Physical print sizes use `mm` / `pt` units inside `.sheet` and `.diploma`.
-- Copy and config come only from `src/content/`.
-- Commits: small, conventional-ish messages (`feat: schedule sheet`, `fix: ordinal 11th`).
+- Components and features export `create…()` / `open…()` functions. Global mutable state is limited to: the sound mute flag, the open-overlay registries (modal, menu, balloon), `giftSent`, and the last freeze animation. All of it is in memory only.
+- **Security:** never assign user input to `innerHTML`. Static SVG strings from our own code may go through `svg()`. Any text interpolated into those strings comes from `src/content/` and is escaped.
+- Pure logic lives in `lib/` or `features/*/layout.ts` / `pick.ts` and is unit-tested. Pass `now: Date` and `rng: () => number` in, so tests are deterministic.
+- CSS: plain files, BEM-ish class names, tokens via custom properties. Physical print sizes are in `mm` / `pt` inside `.paper`.
+- Heavy features (`qrcode`, the custom builder, the freeze animations) are loaded with dynamic `import()`.
+- Modals: `openModal()` dispatches a `modal-open` event on `document` (fireworks use it to stay on top). A context menu opened from inside a dialog is appended to that dialog, so the top layer doesn't hide it.
+- Commits: small, conventional-ish messages.
 
 ## 4. Key modules
 
-### 4.1 `lib/dates.ts` (must be unit-tested)
-
+### 4.1 `lib/dates.ts`
 ```ts
-export interface MonthOption {
-  year: number;
-  monthIndex: number;
-  label: string;
-  isCurrent: boolean;
-}
-export function getMonthOptions(now: Date, count = 6): MonthOption[];
-export interface DayRow {
-  date: Date;
-  label: string;
-  isWeekend: boolean;
-} // label: "Monday 1st"
-export function getScheduleDays(year: number, monthIndex: number, now: Date): DayRow[];
-export function ordinal(n: number): string; // 1→"1st", 11→"11th", 22→"22nd"
-export function formatDiplomaDate(d: Date): string; // "the 8th of December 2026"
-export function parseLocalDate(value: string): Date | null; // "2026-12-08" → local midnight (NOT new Date(str), which is UTC)
-export function toDateInputValue(d: Date): string; // local "YYYY-MM-DD"
+getMonthOptions(now, count = 6): MonthOption[]   // label: "prosinec 2026" (lowercase)
+getScheduleDays(year, monthIndex, now): DayRow[] // label: "pondělí 1."; current month starts today
+formatDiplomaDate(d): string                     // "8. prosince 2026"
+capitalize(s): string                            // "Prosinec 2026"
+parseLocalDate("2026-12-08"): Date | null        // local midnight, rejects 2026-02-31
+toDateInputValue(d), startOfDay(d)
 ```
 
-Test cases: Dec 2026 → Jan 2027 rollover; current month starts today; Feb 2027 (28) and Feb 2028 (29); ordinals 1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 31, 111; last day of month gives 1 row; weekend flags.
+### 4.2 `features/custom/layout.ts`
+`layoutColumns(columns, orientation) → { widthsMm, fits, totalMm, usableMm, headerHeightMm }` and `rowHeight(orientation, headerHeightMm, rowCount) → { rowMm, tooSmall }`. `TABLE_AREA_MM` must match the fixed header/footer heights in `sheet.css`.
 
-### 4.2 `components/contextMenu.ts`
-
-A generic, accessible menu: `openMenu({ anchor, items: {label, hint?, icon?, onSelect}[] })`. It handles positioning, flipping, roving focus, Esc/Tab/outside click, `aria-expanded` on the anchor and the "pop" sound.
-
-### 4.3 `components/modal.ts`
-
-Wraps `<dialog>` + `showModal()`: `openModal({ title, icon, body, buttons, size, onClose })`. It handles the focus trap (native), Esc, the × button, restoring focus to the opener, body scroll lock and the open animation. Only one modal at a time (opening a new one closes the current one).
+### 4.3 `components/contextMenu.ts`, `components/modal.ts`
+`openMenu({ anchor, items: { label, hint?, icon?, glyph?, separatorAfter?, onSelect }[] })` handles positioning and flipping, roving focus, type-ahead, Esc/Tab/outside click and `aria-expanded`.
+`openModal({ title, icon, body, buttons, size, initialFocus, onClose }) → { dialog, buttons, close }` wraps `<dialog>`: Esc and ×, focus return to the original opener, scroll lock, one modal at a time.
 
 ### 4.4 `lib/sound.ts`
+`playSound('tick' | 'pop' | 'chime' | 'ding' | 'fanfare' | 'bonk' | 'gift' | 'restore')`, `setMuted()`, `isMuted()`. A lazy `AudioContext` with master gain 0.08. `gift` goes through a short feedback-delay reverb; `restore` is a noise-sweep whoosh plus a sine thump at +0.35 s. Fails silently.
 
-`playSound(name: 'tick' | 'pop' | 'chime' | 'ding' | 'fanfare' | 'bonk')`, `setMuted(b)`, `isMuted()`. Lazy `AudioContext`, master gain 0.08, every sound uses short envelopes to avoid clicks. Fails silently.
-
-## 5. Hero inverted-colour title
-
-See `01-aesthetics.md` §6. Pitfall: no stacking context on `.hero`.
+## 5. Hero title
+Chrome `background-clip: text` gradient on `.hero__main`, a neon glow via `filter: drop-shadow` on `.hero__fill`, and a dark outline on `.hero__stroke` (see `01-aesthetics.md`).
 
 ## 6. Print engine (`lib/print.ts`)
 
@@ -156,16 +118,16 @@ The browser prints the page, so we control exactly what gets printed:
 
 ## 8. index.html essentials
 
-- `lang="en"`, viewport meta, CSP meta (see `02-features.md` §7), title/description/OG/theme-color, favicon links.
-- `<noscript>`: a short XP-styled message: "Please enable JavaScript to print your schedule."
+- Both HTML files: `lang="cs"`, viewport meta, the CSP meta (see `02-features.md` §9), title/description/theme-color and favicon links. `index.html` also has the OG tags and `#print-root`.
+- `<noscript>`: a short Czech message (`Pro tisk rozvrhu si prosím zapni JavaScript.`).
 
 ## 9. Deployment: GitHub Pages + custom domain
 
-- `vite.config.ts`: `base: '/'` (the custom domain serves from the root).
-- `public/CNAME` contains the domain (placeholder `6amchallenge.example` until the owner sets it).
+- `vite.config.ts`: `base: '/'` (the custom domain serves from the root), with `build.rollupOptions.input` = `index.html` + `informace/index.html`.
+- `public/CNAME` contains the domain (`6am.oliverova-informatika.cz`).
 - `.github/workflows/deploy.yml`: on push to `main`, run `npm ci`, `npm run lint`, `npm run test -- --run`, `npm run build`, then `actions/upload-pages-artifact` (path `dist`) and `actions/deploy-pages`. Permissions: `pages: write`, `id-token: write`. Concurrency group `pages`.
 - Repo settings (manual, the owner does this): Settings → Pages → Source: **GitHub Actions**; Custom domain: set the domain; enable **Enforce HTTPS** once the certificate is issued.
-- DNS (at the registrar, manual): apex domain → `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (+ `AAAA` `2606:50c0:8000::153`, `…8001::153`, `…8002::153`, `…8003::153`). `www` → `CNAME <username>.github.io`. Verify the current values in GitHub's Pages docs.
+- DNS: the subdomain `6am` has a `CNAME` to `o-ludvik.github.io` (at Websupport).
 - Privacy note: GitHub, as the host, may keep server logs. The site itself sets no cookies and makes no third-party requests.
 
 ## 10. package.json scripts
@@ -185,5 +147,6 @@ The browser prints the page, so we control exactly what gets printed:
 ## 11. Performance budget
 
 - Initial JS ≤ 40 KB gzipped, CSS ≤ 30 KB gzipped (excluding fonts).
-- Fonts: only the subsets and weights used (latin + latin-ext for Czech names), `font-display: swap`. The diploma fonts can be loaded lazily the first time the diploma modal opens (dynamic `import()` of the fontsource CSS).
+- Fonts: only the weights used; `latin-ext` is included for Czech. The diploma fonts are loaded lazily when the diploma form opens, and Libre Franklin 900 italic when the freeze window opens.
+- Lazy chunks: `qrcode` (about 9 KB gz), the custom builder (about 3 KB gz) and the freeze animations (about 7 KB gz JS+CSS). The initial JS is about 17 KB gz.
 - The banner is inline SVG with no raster images.
